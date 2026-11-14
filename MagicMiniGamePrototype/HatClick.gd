@@ -5,12 +5,14 @@ extends Area2D
 @export var has_rabbit:bool
 @export var animation_player:AnimationPlayer
 
+var everyday_im_shuffling:bool
 var shuffle_count_current:int
 var move_count:int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	input_event.connect(_on_input_event)
+	everyday_im_shuffling = false
 	if index != 2:
 		$BunnySprite2D.hide()
 
@@ -21,6 +23,9 @@ func _process(delta):
 
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int):
+	print('shuffl:', everyday_im_shuffling)
+	if everyday_im_shuffling:
+		return
 	if Input.is_action_just_pressed('mouse_click'):
 		print('clicked! idx:', index)
 		get_tree().get_first_node_in_group('magic_office').clicked_hat_index(index)
@@ -39,6 +44,7 @@ func drop():
 	animation_player.play('hat_drop_down')
 
 func start_shuffle():
+	everyday_im_shuffling = true
 	shuffle_count_current = shuffle_count
 	move_count = 0
 	print('start shuffle count:',shuffle_count_current)
@@ -90,4 +96,5 @@ func shuffle():
 	animation_player.play('hat_idle')
 
 func end_shuffle():
+	everyday_im_shuffling = false
 	get_tree().get_first_node_in_group('start_shuffle').end_shuffle()

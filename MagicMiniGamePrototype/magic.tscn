@@ -66,10 +66,9 @@ bg_color = Color(0.690196, 0.188235, 0.360784, 1)
 script = ExtResource("1_aoxwu")
 
 [node name="BossSprite" type="Sprite2D" parent="."]
-position = Vector2(2800, 2.08165e-12)
+position = Vector2(-2800, 2.08165e-12)
 scale = Vector2(4, 4)
 texture = ExtResource("1_00k01")
-flip_h = true
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="BossSprite"]
 scale = Vector2(0.25, 0.25)

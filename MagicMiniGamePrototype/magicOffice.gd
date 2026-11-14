@@ -29,7 +29,6 @@ func _process(delta):
 		suspicion = 0
 	elif suspicion > 100:
 		suspicion = 100
-		print("you LOOSE")
 		lose_label.show()
 	progress_bar.value = suspicion
 	pass
@@ -56,13 +55,14 @@ func add_score(amount):
 func _on_visible_on_screen_notifier_2d_screen_entered():
 	boss_on_screen = true
 	print("on screen")
-	pass # Replace with function body.
+	pass
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited():
 	boss_on_screen = false
 	print("off screen")
-	pass # Replace with function body.
+	pass
+
 func clicked_hat_index(index):
 	var highestMoveCount:int = 0
 	var leftMoveCount = get_tree().get_first_node_in_group('hat_left').get_move_count()
