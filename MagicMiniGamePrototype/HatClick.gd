@@ -23,7 +23,6 @@ func _process(delta):
 
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int):
-	print('shuffl:', everyday_im_shuffling)
 	if everyday_im_shuffling:
 		return
 	if Input.is_action_just_pressed('mouse_click'):
@@ -96,5 +95,6 @@ func shuffle():
 	animation_player.play('hat_idle')
 
 func end_shuffle():
+	print('end shuffle')
 	everyday_im_shuffling = false
 	get_tree().get_first_node_in_group('start_shuffle').end_shuffle()
