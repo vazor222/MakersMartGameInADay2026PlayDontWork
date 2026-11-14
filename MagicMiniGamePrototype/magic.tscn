@@ -662,12 +662,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HatGame" type="Sprite2D" parent="."]
+[node name="HatGame" type="Sprite2D" parent="." node_paths=PackedStringArray("hatLeft", "hatMiddle", "hatRight")]
 visible = false
 clip_children = 1
 position = Vector2(2.08165e-12, 40)
 texture = ExtResource("10_asmcf")
 script = ExtResource("16_woh4c")
+hatLeft = NodePath("HatLeft")
+hatMiddle = NodePath("HatMiddle")
+hatRight = NodePath("HatRight")
 
 [node name="HatLeft" parent="HatGame" groups=["hat_left"] instance=ExtResource("2_5tec4")]
 position = Vector2(-332, 59)
@@ -751,8 +754,9 @@ label_settings = SubResource("LabelSettings_hhxhj")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Area2D" type="Area2D" parent="HatGame/StartButtonNode2D" groups=["start_shuffle"]]
+[node name="Area2D" type="Area2D" parent="HatGame/StartButtonNode2D" node_paths=PackedStringArray("hatGame") groups=["start_shuffle"]]
 script = ExtResource("4_66l7m")
+hatGame = NodePath("../..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HatGame/StartButtonNode2D/Area2D"]
 shape = SubResource("RectangleShape2D_nchso")

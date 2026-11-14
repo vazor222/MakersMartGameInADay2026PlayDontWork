@@ -1,5 +1,6 @@
 extends Area2D
 
+@export var hatGame:Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,7 +15,7 @@ func _process(delta):
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int):
 	if Input.is_action_just_pressed('mouse_click'):
 		print('start shuffle')
-		get_tree().get_first_node_in_group('hat_right').drop()
+		hatGame.startShuffle()
 		get_tree().get_first_node_in_group('hat_left').start_shuffle()
 		get_tree().get_first_node_in_group('hat_middle').start_shuffle()
 		get_tree().get_first_node_in_group('hat_right').start_shuffle()
