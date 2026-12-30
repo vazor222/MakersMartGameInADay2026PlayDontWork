@@ -17,4 +17,6 @@ func _process(delta):
 
 func startShuffle():
 	print('start shuffle in hat game')
+	hatLeft.drop()
+	hatMiddle.drop()
 	hatRight.drop()

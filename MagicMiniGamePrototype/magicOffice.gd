@@ -16,6 +16,7 @@ var suspicion = 0
 var boss_on_screen = false
 var is_working = false
 var game_over = false
+var already_guessed = false
 
 var rival_times_a = [5,6,7,8]
 var rival_times_b = [6,7,8,10]
@@ -105,7 +106,14 @@ func _on_visible_on_screen_notifier_2d_screen_exited():
 	pass
 
 
+func ready_to_guess():
+	already_guessed = false
+
+
 func clicked_hat_index(index):
+	if already_guessed:
+		return
+	already_guessed = true
 	var highestMoveCount:int = 0
 	var leftMoveCount = get_tree().get_first_node_in_group('hat_left').get_move_count()
 	if leftMoveCount > highestMoveCount:
@@ -117,12 +125,21 @@ func clicked_hat_index(index):
 	if rightMoveCount > highestMoveCount:
 		highestMoveCount = rightMoveCount
 	
-	if index == 0 && leftMoveCount == highestMoveCount:
-		add_score(1)
-	elif index == 1 && middleMoveCount == highestMoveCount:
-		add_score(1)
-	elif index == 2 && rightMoveCount == highestMoveCount:
-		add_score(1)
+	if index == 0:
+		get_tree().get_first_node_in_group('hat_left').lift()
+		if leftMoveCount == highestMoveCount:
+			add_score(1)
+			get_tree().get_first_node_in_group('hat_left').show_bunny()
+	elif index == 1:
+		get_tree().get_first_node_in_group('hat_middle').lift()
+		if middleMoveCount == highestMoveCount:
+			add_score(1)
+			get_tree().get_first_node_in_group('hat_middle').show_bunny()
+	elif index == 2:
+		get_tree().get_first_node_in_group('hat_right').lift()
+		if rightMoveCount == highestMoveCount:
+			add_score(1)
+			get_tree().get_first_node_in_group('hat_right').show_bunny()
 	pass
 
 

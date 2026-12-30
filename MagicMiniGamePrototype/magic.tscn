@@ -11,18 +11,18 @@
 [ext_resource type="Texture2D" uid="uid://bh831jt72wy3o" path="res://assets/game-icon-Sheet.png" id="5_i5iy2"]
 [ext_resource type="Script" path="res://WorkIconArea.gd" id="5_pog4f"]
 [ext_resource type="Texture2D" uid="uid://64k0vf3pcku3" path="res://assets/work-icon-Sheet.png" id="5_uxvt8"]
-[ext_resource type="PackedScene" path="res://cell_area_2d.tscn" id="6_bxpkj"]
-[ext_resource type="PackedScene" path="res://hide_window_area.tscn" id="6_iftwe"]
+[ext_resource type="PackedScene" uid="uid://d1qd53bedf5od" path="res://cell_area_2d.tscn" id="6_bxpkj"]
+[ext_resource type="PackedScene" uid="uid://dtpondm6fgnp4" path="res://hide_window_area.tscn" id="6_iftwe"]
 [ext_resource type="Script" path="res://SheetAreaIcon.gd" id="7_sillh"]
-[ext_resource type="PackedScene" path="res://clear_area_2d.tscn" id="8_gh7iu"]
+[ext_resource type="PackedScene" uid="uid://bpge72163q6or" path="res://clear_area_2d.tscn" id="8_gh7iu"]
 [ext_resource type="Texture2D" uid="uid://h0unjs3tpnps" path="res://assets/layout-template.png" id="8_s3f75"]
-[ext_resource type="PackedScene" path="res://dark_mode_area_2d.tscn" id="9_j810f"]
+[ext_resource type="PackedScene" uid="uid://dnkb1vsux8dg5" path="res://dark_mode_area_2d.tscn" id="9_j810f"]
 [ext_resource type="Texture2D" uid="uid://ci5olx838p6fb" path="res://assets/window-size-Sheet.png" id="10_asmcf"]
 [ext_resource type="FontFile" uid="uid://bo5a45h3ba20e" path="res://assets/BoldPixels.ttf" id="11_ahjlb"]
-[ext_resource type="PackedScene" path="res://points_panel.tscn" id="11_o7cy3"]
+[ext_resource type="PackedScene" uid="uid://by44ikb2eqnlc" path="res://points_panel.tscn" id="11_o7cy3"]
 [ext_resource type="Texture2D" uid="uid://ct6atgdr7gca0" path="res://assets/Screenshot 2026-05-09 at 7.57.53 AM.png" id="15_m015p"]
 [ext_resource type="Script" path="res://HatGame.gd" id="16_woh4c"]
-[ext_resource type="StyleBox" path="res://replay_button_style.tres" id="20_1kkae"]
+[ext_resource type="StyleBox" uid="uid://meii76h6uo48" path="res://replay_button_style.tres" id="20_1kkae"]
 
 [sub_resource type="Animation" id="Animation_1y2bg"]
 resource_name = "from_left_walk_long"
@@ -754,9 +754,10 @@ label_settings = SubResource("LabelSettings_hhxhj")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Area2D" type="Area2D" parent="HatGame/StartButtonNode2D" node_paths=PackedStringArray("hatGame") groups=["start_shuffle"]]
+[node name="Area2D" type="Area2D" parent="HatGame/StartButtonNode2D" node_paths=PackedStringArray("hatGame", "label") groups=["start_shuffle"]]
 script = ExtResource("4_66l7m")
 hatGame = NodePath("../..")
+label = NodePath("../Label")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HatGame/StartButtonNode2D/Area2D"]
 shape = SubResource("RectangleShape2D_nchso")
